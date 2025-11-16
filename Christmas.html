@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>आपकी ओर से व्यक्तिगत क्रिसमस शुभकामना</title>
+    
+    <style>
+        /* --- CSS Styling (Christmas Theme & Responsive) --- */
+        
+        /* Ad height 60px hai, isliye body padding bottom 70px rakha */
+        :root {
+            --ad-height: 70px; 
+        }
+
+        body {
+            font-family: 'Hind', sans-serif;
+            display: flex;
+            flex-direction: column; 
+            align-items: center; 
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(to bottom right, #8B0000, #DAA520); 
+            position: relative; 
+            
+            /* **FINAL FIX: Horizontally scroll band rahega** */
+            overflow-x: hidden; 
+            overflow-y: auto; 
+            
+            /* Ad ke liye bottom space */
+            padding-bottom: var(--ad-height); 
+        }
+        
+        @import url('https://fonts.googleapis.com/css2?family=Hind:wght@400;700&display=swap');
+
+        .container {
+            /* **Aapke content ka original size control** */
+            text-align: center;
+            padding: 25px; 
+            background-color: rgba(0, 100, 0, 0.95); 
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5); 
+            max-width: 380px; /* Max width jisse content perfect dikhta hai */
+            width: 90%;
+            border: 5px solid #FFD700; 
+            margin: 40px auto 20px auto; 
+            z-index: 5; 
+            position: relative;
+        }
+        
+        /* **Fixed Ad Container** */
+        #fixed-ad-container {
+            position: fixed; 
+            bottom: 0;      
+            left: 0;
+            width: 100%;    
+            height: var(--ad-height);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: rgba(0, 0, 0, 0.8); 
+            z-index: 100; 
+            /* Ad container ka overflow-x hidden rakha taaki ad bahar na jaaye */
+            overflow-x: hidden; 
+        }
+        
+        /* **Ad Wrapper: Max width set ki taaki Ad content squeeze na ho par screen se bahar bhi na jaaye** */
+        #ad-wrapper {
+            /* Iframe ko wrap karne wala element */
+            max-width: 100%; /* Parent (#fixed-ad-container) ki 100% width, jo screen width hai */
+            overflow: hidden; 
+            display: flex;
+            justify-content: center;
+        }
+        
+        /* **Iframe Sizing: Iframe ki width ko screen size ke hisaab se adjust kiya** */
+        #fixed-ad-container iframe {
+            /* **Yeh sabse important fix hai** */
+            max-width: 100%; /* Iframe ki max width wrapper ki 100% (yani screen width) tak hi rahegi */
+            height: 60px; 
+            width: 468px; /* Default Ad width */
+            margin: 0; 
+            display: block;
+        }
+
+
+        /* Baaki styles unchanged */
+        #christmas-image {
+            max-width: 100%; 
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 4px solid #cc0000; 
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.7); 
+        }
+
+        #greeting-message {
+            color: #FFD700; 
+            font-size: 2.8em; 
+            margin-top: 5px; 
+            margin-bottom: 5px; 
+            text-shadow: 3px 3px 5px #000; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        #dynamic-line {
+            font-size: 1.2em;
+            color: #FFFFFF;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        .name-display {
+            font-size: 1.6em; 
+            font-weight: bold;
+            color: #FFFFFF; 
+            margin-top: 0;
+            margin-bottom: 25px;
+            padding: 8px 0;
+            border-bottom: 3px dashed #cc0000; 
+            word-wrap: break-word;
+        }
+
+        #input-form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px; 
+            margin-top: 25px;
+        }
+
+        #user-name {
+            padding: 14px; 
+            border: 2px solid #FFD700; 
+            border-radius: 10px;
+            width: 90%;
+            box-sizing: border-box;
+            font-size: 1.1em;
+            background-color: #f9f9f9;
+        }
+        
+        .generate-btn {
+            padding: 14px 25px; 
+            background-color: #cc0000;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.2em;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+        }
+        .generate-btn:hover { background-color: #8B0000; }
+
+        #link-output {
+            margin-top: 35px;
+            padding: 15px;
+            border: 2px solid #006400; 
+            background-color: #FFFFFF; 
+            border-radius: 10px;
+            display: none; 
+            text-align: left;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        #link-display-box {
+            background-color: #f0f0f0;
+            border: 1px dashed #ccc;
+            padding: 10px;
+            margin-bottom: 10px;
+            font-size: 0.9em;
+            word-break: break-all;
+            cursor: pointer; 
+            color: #333;
+            border-radius: 5px;
+        }
+
+        #share-options {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .share-button {
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            flex-grow: 1;
+        }
+
+        #copy-link-btn {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        #whatsapp-share-btn {
+            background-color: #25D366;
+            color: white;
+        }
+
+        /* Crackers Effect CSS */
+        .cracker {
+            position: fixed; 
+            z-index: 1000;
+            width: 10px;
+            height: 10px;
+            background-color: transparent;
+            border-radius: 50%;
+            animation: explode 1.5s forwards; 
+            opacity: 0;
+        }
+
+        @keyframes explode {
+            0% { transform: scale(0); opacity: 1; }
+            10% { transform: scale(1.5); }
+            100% { transform: scale(3); opacity: 0; }
+        }
+        
+        .sparkle {
+            position: absolute;
+            background-color: white; 
+            border-radius: 50%;
+            opacity: 0;
+            animation: sparkle-fade 2s forwards; 
+        }
+
+        @keyframes sparkle-fade {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <img id="christmas-image" src="christmas.jpg" alt="क्रिसमस की तस्वीर">
+        
+        <h1 id="greeting-message">Happy Christmas</h1>
+
+        <p id="dynamic-line">यह शुभकामना आपके लिए प्यार और खुशियाँ लेकर आए!</p>
+
+        <p id="personalized-name" class="name-display" style="display: none;"></p>
+
+        <div id="input-form">
+            <input type="text" id="user-name" placeholder="आपका शुभ नाम यहाँ लिखें">
+            <button class="generate-btn" onclick="generateAndShowOptions()">शुभकामना लिंक तैयार करें</button>
+        </div>
+        
+        <div id="link-output">
+            <p style="margin-top: 0; font-weight: bold; color: #cc0000;">आपका विशेष लिंक तैयार है:</p>
+            
+            <div id="link-display-box" title="क्लिक करके कॉपी करें"></div>
+            
+            <div id="share-options">
+                <button id="copy-link-btn" class="share-button" onclick="copyLink()">🔗 लिंक कॉपी करें</button>
+                <button id="whatsapp-share-btn" class="share-button" onclick="shareOnWhatsApp()">💬 व्हाट्सएप पर भेजें</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="fixed-ad-container">
+        <div id="ad-wrapper">
+            <script type="text/javascript">
+                atOptions = {
+                    'key' : 'd2d879ca20f3c06f711b16ff40d9f069',
+                    'format' : 'iframe',
+                    'height' : 60,
+                    'width' : 468,
+                    'params' : {}
+                };
+            </script>
+            <script type="text/javascript" src="//www.highperformanceformat.com/d2d879ca20f3c06f711b16ff40d9f069/invoke.js"></script>
+        </div>
+    </div>
+
+    <script>
+        /* --- JavaScript Logic (Unchanged) --- */
+        document.addEventListener('DOMContentLoaded', (event) => {
+            handleURLName();
+            setTimeout(startCrackerEffect, 500); 
+        });
+        
+        function handleURLName() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const receivedName = urlParams.get('name');
+            const personalizedNameElement = document.getElementById('personalized-name');
+            const dynamicLineElement = document.getElementById('dynamic-line');
+            
+            if (receivedName) {
+                const decodedName = decodeURIComponent(receivedName).replace(/\+/g, ' '); 
+                
+                personalizedNameElement.textContent = `भेजने वाले: ${decodedName} जी`;
+                personalizedNameElement.style.display = 'block'; 
+                dynamicLineElement.style.display = 'none';
+                
+                document.getElementById('user-name').style.display = 'none';
+                document.querySelector('.generate-btn').style.display = 'none';
+                document.getElementById('link-output').style.display = 'none';
+                
+            } else {
+                personalizedNameElement.style.display = 'none';
+                dynamicLineElement.style.display = 'block';
+            }
+        }
+        
+        let globalGeneratedURL = ""; 
+
+        function generateAndShowOptions() {
+            const userNameInput = document.getElementById('user-name');
+            const name = userNameInput.value.trim();
+
+            if (name === "") {
+                alert("कृप्या अपना शुभ नाम यहाँ लिखें!");
+                return;
+            }
+
+            const encodedName = encodeURIComponent(name); 
+            const baseURL = window.location.origin + window.location.pathname;
+            const generatedURL = `${baseURL}?name=${encodedName}`;
+
+            globalGeneratedURL = generatedURL;
+
+            document.getElementById('link-display-box').textContent = generatedURL;
+            document.getElementById('link-output').style.display = 'block';
+        }
+
+        function copyLink() {
+            if (globalGeneratedURL === "") {
+                alert("पहले लिंक तैयार करें!");
+                return;
+            }
+            
+            navigator.clipboard.writeText(globalGeneratedURL).then(() => {
+                alert("✅ लिंक कॉपी हो गया है! अब आप इसे साझा कर सकते हैं!");
+            }).catch(err => {
+                console.error('Copy करने में त्रुटि:', err);
+                alert(`लिंक कॉपी नहीं हो पाया। कृप्या इसे मैन्युअल रूप से कॉपी करें: ${globalGeneratedURL}`);
+            });
+        }
+
+        function shareOnWhatsApp() {
+            if (globalGeneratedURL === "") {
+                alert("पहले लिंक तैयार करें!");
+                return;
+            }
+            
+            const name = document.getElementById('user-name').value.trim();
+            const shareMessage = `🎁 क्रिसमस की हार्दिक शुभकामनाएँ! यह विशेष संदेश *${name} जी* की ओर से है। अपनी शुभकामना देखने के लिए इस लिंक पर क्लिक करें:`;
+            
+            const fullMessage = shareMessage + " " + globalGeneratedURL;
+            const encodedShareMessage = encodeURIComponent(fullMessage);
+
+            const whatsappUrl = `https://wa.me/?text=${encodedShareMessage}`;
+
+            window.open(whatsappUrl, '_blank');
+        }
+
+        /* --- Crackers Effect JavaScript (Unchanged) --- */
+        const crackerColors = ['#ff0000', '#00ff00', '#FFD700', '#FFFFFF', '#ff00ff', '#00ffff']; 
+
+        function createCracker(x, y) {
+            const cracker = document.createElement('div');
+            cracker.classList.add('cracker');
+            cracker.style.left = `${x}px`;
+            cracker.style.top = `${y}px`;
+            document.body.appendChild(cracker);
+
+            const numSparkles = Math.floor(Math.random() * 12) + 8;
+            for (let i = 0; i < numSparkles; i++) {
+                const sparkleSize = Math.random() * 8 + 4;
+                createSparkle(x, y, crackerColors[Math.floor(Math.random() * crackerColors.length)], sparkleSize);
+            }
+
+            cracker.addEventListener('animationend', () => {
+                cracker.remove();
+            });
+        }
+
+        function createSparkle(x, y, color, size = 5) { 
+            const sparkle = document.createElement('div');
+            sparkle.classList.add('sparkle');
+            sparkle.style.width = `${size}px`; 
+            sparkle.style.height = `${size}px`;
+            sparkle.style.backgroundColor = color;
+
+            const offsetX = (Math.random() - 0.5) * 100;
+            const offsetY = (Math.random() - 0.5) * 100;
+            sparkle.style.left = `${x + offsetX}px`;
+            sparkle.style.top = `${y + offsetY}px`;
+
+            sparkle.style.animationDelay = `${Math.random() * 0.5}s`;
+            sparkle.style.animationDuration = `${Math.random() * 1.5 + 1.5}s`; 
+
+            document.body.appendChild(sparkle);
+
+            sparkle.addEventListener('animationend', () => {
+                sparkle.remove();
+            });
+        }
+
+        function startCrackerEffect() {
+            setInterval(() => {
+                const x = Math.random() * window.innerWidth;
+                const y = Math.random() * window.innerHeight * 0.9;
+                createCracker(x, y);
+            }, 400); 
+        }
+    </script>
+</body>
+</html>
